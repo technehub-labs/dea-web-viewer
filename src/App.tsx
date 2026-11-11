@@ -487,6 +487,8 @@ const [ast, setAst] = useState<MetamodelAST | null>(null);
         <span>
           <a href="https://github.com/technehub-labs/dea-web-viewer">dea-web-viewer</a>
           {' · '}
+          <a href="https://github.com/technehub-labs/dea-web-viewer/blob/main/CHANGELOG.md">changelog</a>
+          {' · '}
           <a href="https://github.com/technehub-labs/dea-metamodel">dea-metamodel</a>
         </span>
       </footer>

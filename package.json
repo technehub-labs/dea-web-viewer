@@ -1,7 +1,7 @@
 {
   "name": "dea-web-viewer",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.6.0",
   "type": "module",
   "description": "Interactive viewer for the DEA Metamodel. Auto-synced from technehub-labs/dea-metamodel via .github/workflows/sync-from-dea-metamodel.yml.",
   "scripts": {
