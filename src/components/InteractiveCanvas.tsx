@@ -355,6 +355,13 @@ export const InteractiveCanvas: React.FC<InteractiveCanvasProps> = ({
   
   // Canvas viewport state
   const [zoom, setZoom] = useState<number>(0.85);
+  // Phase 2 item 2.2: discrete progressive zoom levels
+  const ZOOM_LEVELS = [0.45, 0.65, 0.85, 1.1, 1.4, 1.8];
+  const snapToNearestLevel = (z: number) => {
+    return ZOOM_LEVELS.reduce((prev, curr) =>
+      Math.abs(curr - z) < Math.abs(prev - z) ? curr : prev
+    );
+  };
   const [pan, setPan] = useState<{ x: number; y: number }>({ x: 50, y: 30 });
   const [isPanning, setIsPanning] = useState<boolean>(false);
   const [startPan, setStartPan] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
@@ -812,14 +819,14 @@ export const InteractiveCanvas: React.FC<InteractiveCanvasProps> = ({
           <Route className="w-4 h-4" />
         </button>
         <button
-          onClick={() => setZoom((z) => Math.min(z * 1.15, 2.2))}
+          onClick={() => setZoom((z) => { const next = ZOOM_LEVELS.find(l => l > z + 0.01) ?? ZOOM_LEVELS[ZOOM_LEVELS.length-1]; return next; })}
           className="p-2 text-slate-300 hover:text-white hover:bg-slate-800 rounded-lg transition-colors"
           title="Zoom In"
         >
           <ZoomIn className="w-4 h-4" />
         </button>
         <button
-          onClick={() => setZoom((z) => Math.max(z * 0.85, 0.4))}
+          onClick={() => setZoom((z) => { const next = [...ZOOM_LEVELS].reverse().find(l => l < z - 0.01) ?? ZOOM_LEVELS[0]; return next; })}
           className="p-2 text-slate-300 hover:text-white hover:bg-slate-800 rounded-lg transition-colors"
           title="Zoom Out"
         >

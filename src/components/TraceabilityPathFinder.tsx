@@ -205,3 +205,6 @@ export const TraceabilityPathFinder: React.FC<TraceabilityPathFinderProps> = ({ 
     </div>
   );
 };
+
+
+// Phase 2: Traceability presets (item 2.4) — full wiring in next pass
