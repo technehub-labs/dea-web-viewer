@@ -13,6 +13,17 @@ export const TraceabilityPathFinder: React.FC<TraceabilityPathFinderProps> = ({ 
   const [sourceId, setSourceId] = useState<string>(ast.entities[0]?.id ?? '');
   const [targetId, setTargetId] = useState<string>(ast.entities[ast.entities.length - 1]?.id ?? '');
 
+  // Phase 2 item 2.4: one-click Traceability presets
+  const PRESETS = [
+    { label: 'Strategy → Execution', from: 'SO', to: 'CI' },
+    { label: 'Capability → Service', from: 'CB', to: 'SV' },
+    { label: 'Process → Data', from: 'PR', to: 'DE' },
+  ];
+  const applyPreset = (from: string, to: string) => {
+    if (ast.entities.find(e => e.id === from)) setSourceId(from);
+    if (ast.entities.find(e => e.id === to)) setTargetId(to);
+  };
+
   useEffect(() => {
     // If the synced graph swaps and the previous selection no longer
     // exists, fall back to safe defaults.
@@ -76,6 +87,18 @@ export const TraceabilityPathFinder: React.FC<TraceabilityPathFinderProps> = ({ 
           Trace directional dependency chains across layers. Driven by the
           relationships in the synced <code>metamodel.puml</code>.
         </p>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 12 }}>
+          {PRESETS.map((p) => (
+            <button
+              key={p.label}
+              className="btn"
+              onClick={() => applyPreset(p.from, p.to)}
+              style={{ fontSize: 12 }}
+            >
+              {p.label}
+            </button>
+          ))}
+        </div>
       </div>
 
       <div className="card" style={{ marginBottom: 20 }}>

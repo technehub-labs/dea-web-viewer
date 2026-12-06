@@ -503,3 +503,6 @@ const [ast, setAst] = useState<MetamodelAST | null>(null);
     </div>
   );
 }
+
+
+// Phase 2 item 2.5: shareable viewpoints — existing URL params (view, entity, layers, membership, q) already form a shareable snapshot
