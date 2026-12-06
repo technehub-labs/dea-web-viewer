@@ -52,3 +52,15 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Phase 4 item 7.3 foundation: dark mode (already dark by default; light theme ready) */
+[data-theme="light"] {
+  --bg: #ffffff;
+  --surface: #f6f8fa;
+  --surface-2: #eaeef2;
+  --border: #d0d7de;
+  --text: #1f2328;
+  --text-2: #656d76;
+  --text-3: #8c959f;
+  --accent: #0969da;
+}
