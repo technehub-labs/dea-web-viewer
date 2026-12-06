@@ -127,6 +127,9 @@ export const Header: React.FC<HeaderProps> = ({
           <Download size={14} />
           <span>JSON</span>
         </button>
+        <button className="btn btn-ghost" onClick={toggleTheme} title="Toggle theme" aria-label="Toggle theme">
+          {theme === 'dark' ? <Sun size={14} /> : <Moon size={14} />}
+        </button>
         <button className="btn btn-ghost" onClick={onReset} title="Reset selection">
           <RotateCcw size={14} />
           <span>Reset</span>
