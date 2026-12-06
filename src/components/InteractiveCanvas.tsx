@@ -543,11 +543,45 @@ export const InteractiveCanvas: React.FC<InteractiveCanvasProps> = ({
     onSelectEntity(entityId);
   };
 
-  const handleResetView = () => {
-    setZoom(0.85);
-    setPan({ x: 50, y: 30 });
-    setNodePositions({});
+  // Fit the full model into the viewport on load / reset (Phase 0 item 2.1)
+  const fitToContent = () => {
+    if (!containerRef.current) return;
+    const positions = Object.values(effectivePositions);
+    if (positions.length === 0) return;
+
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    positions.forEach((p) => {
+      minX = Math.min(minX, p.x);
+      minY = Math.min(minY, p.y);
+      maxX = Math.max(maxX, p.x + p.width);
+      maxY = Math.max(maxY, p.y + p.height);
+    });
+
+    const padding = 40;
+    const contentW = maxX - minX + padding * 2;
+    const contentH = maxY - minY + padding * 2;
+    const rect = containerRef.current.getBoundingClientRect();
+    if (rect.width < 10 || rect.height < 10) return;
+
+    const scale = Math.min(rect.width / contentW, rect.height / contentH, 1.2);
+    const tx = (rect.width - contentW * scale) / 2 - minX * scale + padding * scale;
+    const ty = (rect.height - contentH * scale) / 2 - minY * scale + padding * scale;
+
+    setZoom(Math.max(0.35, scale));
+    setPan({ x: tx, y: ty });
   };
+
+  const handleResetView = () => {
+    setNodePositions({});
+    // Fit after reset so the whole model is visible
+    requestAnimationFrame(() => fitToContent());
+  };
+
+  // Fit on first mount and when the model/layout changes
+  useEffect(() => {
+    const id = requestAnimationFrame(() => fitToContent());
+    return () => cancelAnimationFrame(id);
+  }, [ast, effectivePositions]);
 
   // Filter entities
   const filteredEntities = useMemo(() => {

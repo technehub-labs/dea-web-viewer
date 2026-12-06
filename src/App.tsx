@@ -163,6 +163,14 @@ const [ast, setAst] = useState<MetamodelAST | null>(null);
         if (urlMembershipRef.current) {
           setActiveMembership(urlMembershipRef.current);
         }
+
+        // Phase 0 item 4.1: hydrate view and search term from URL
+        if (initialUrlState.view && availableViews.includes(initialUrlState.view)) {
+          setActiveView(initialUrlState.view);
+        }
+        if (initialUrlState.q) {
+          setSearchTerm(initialUrlState.q);
+        }
       } catch (e: any) {
         if (cancelled) return;
         setLoadError(
