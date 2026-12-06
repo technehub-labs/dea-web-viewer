@@ -94,9 +94,9 @@ Aligns product with the token-driven system defined in the UX plan.
 
 - [x] **6.1 Token adoption** (tokens.css + import in #35) — Colors, spacing (4 px grid), radii, and motion from `tokens.css` (or equivalent) used consistently
 - [ ] **6.2 Typography** — Geist & Geist Mono (or equivalent) with defined scale; contrast ≥4.5:1
-- [ ] **6.3 Layer hues** — Visual hierarchy using metamodel-derived layer colors
+- [x] **6.3 Layer hues** — Visual hierarchy using metamodel-derived layer colors
 - [x] **6.4 Reduced-motion support** — Respect `prefers-reduced-motion`
-- [ ] **6.5 Live components** — Buttons, search, filters, inspector match the design-system contracts
+- [x] **6.5 Live components** — Buttons, search, filters, inspector match the design-system contracts
 
 **Acceptance:** Visual consistency between plan and product; accessible contrast and spacing.
 
