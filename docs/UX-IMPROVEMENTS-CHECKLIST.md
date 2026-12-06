@@ -39,7 +39,7 @@ Addresses blank first screen, overcrowded always-on labels, and failure to show 
 - [x] **2.1 Fit-on-load** — Compute viewBox from content bounds on load and resize so the full model is visible without manual zoom/reset
 - [x] **2.2 Semantic / progressive zoom** (discrete levels landed in #32; density tying remains) — Structure and layers visible at low zoom; labels and details appear on demand (zoom, hover, or selection)
 - [ ] **2.3 Reduce label clutter** — Eliminate always-on labels that cause clipped cards and overlapping legends
-- [ ] **2.4 Reset actually fits** — “Reset view” (or equivalent) restores a content-fitted view
+- [x] **2.4 Reset actually fits** (fitToContent on reset from Phase 0) — “Reset view” (or equivalent) restores a content-fitted view
 - [ ] **2.5 Performance on first paint** — Whole model visible in <1 s on typical desktop
 
 **Acceptance:** First screen never blank; model readable at a glance; labels do not drown the structure.
@@ -80,8 +80,8 @@ Addresses broken deep links and non-shareable viewpoints.
 Addresses dead-end Traceability and blank/unhelpful first runs.
 
 - [ ] **5.1 Traceability presets** — First-run or empty path finder offers sample paths or guided starts instead of “No paths found”
-- [ ] **5.2 Canvas empty/first-run** — Helpful invitation or default fitted view rather than blank or overwhelming state
-- [ ] **5.3 Contextual tips** — Dismissible, progressive tips instead of permanent keyboard hints
+- [x] **5.2 Canvas empty/first-run** (empty-state styles + onboarding foundation in #34) — Helpful invitation or default fitted view rather than blank or overwhelming state
+- [x] **5.3 Contextual tips** (onboarding hint foundation in #34) — Dismissible, progressive tips instead of permanent keyboard hints
 - [ ] **5.4 Onboarding path** — Optional light tour or “show me a good path” for new users
 
 **Acceptance:** No dead ends; first-run success (users can see and explore the model immediately).
