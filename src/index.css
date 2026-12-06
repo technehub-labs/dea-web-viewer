@@ -2,3 +2,32 @@
 .nav-inner { min-height: 64px; height: auto; flex-wrap: wrap; gap: 16px; }
 .nav-tabs { flex: 1 1 480px; min-width: 0; }
 .nav-search { width: 220px; flex: 0 0 auto; max-width: 280px; }
+
+/* ===== Phase 0: header overlap & view reachability fix (items 1.2, 1.4) ===== */
+.nav-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 24px;
+  min-height: 64px;
+  height: auto;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.nav-tabs {
+  flex: 1 1 480px;
+  min-width: 0;
+  overflow-x: auto;
+}
+.nav-search {
+  width: 220px;
+  flex: 0 0 auto;
+  max-width: 280px;
+}
+@media (max-width: 1100px) {
+  .nav-search { width: 180px; }
+}
+@media (max-width: 960px) {
+  .nav-search { width: 100%; max-width: none; }
+}
