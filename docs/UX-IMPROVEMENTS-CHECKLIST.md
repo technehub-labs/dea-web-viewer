@@ -23,9 +23,9 @@ Addresses unreachable views, header overlap, and total lack of responsive layout
   - Mobile (360–390 px): bottom tab bar (4 primary + More sheet)
   - Tablet (~834 px): icon rail
   - Desktop (1440+): labelled rail grouped Explore / Analyze / Apply
-- [ ] **1.2 Eliminate header overlap** — Search combobox must never cover Coverage or Viewpoints tabs at any width (reproduced at 1440/1920/2560 px)
+- [x] **1.2 Eliminate header overlap** — Search combobox must never cover Coverage or Viewpoints tabs at any width (reproduced at 1440/1920/2560 px)
 - [ ] **1.3 Mobile header height** — Cap header at ~48 px on small screens; no truncated tabs or floating “Press Esc” on touch devices
-- [ ] **1.4 All 7 views reachable** — Canonical SVG, Interactive, Matrix, Traceability, Catalogs, Coverage, Viewpoints clickable by mouse/touch at every tested width
+- [x] **1.4 All 7 views reachable** — Canonical SVG, Interactive, Matrix, Traceability, Catalogs, Coverage, Viewpoints clickable by mouse/touch at every tested width
 - [ ] **1.5 No horizontal scroll** — Mobile layouts must not induce page-level horizontal scroll
 
 **Acceptance:** Verified at 390, 768, 1180, 1440, 1920, 2560 px; zero unreachable views.
@@ -36,7 +36,7 @@ Addresses unreachable views, header overlap, and total lack of responsive layout
 
 Addresses blank first screen, overcrowded always-on labels, and failure to show the whole model at a glance.
 
-- [ ] **2.1 Fit-on-load** — Compute viewBox from content bounds on load and resize so the full model is visible without manual zoom/reset
+- [x] **2.1 Fit-on-load** — Compute viewBox from content bounds on load and resize so the full model is visible without manual zoom/reset
 - [ ] **2.2 Semantic / progressive zoom** — Structure and layers visible at low zoom; labels and details appear on demand (zoom, hover, or selection)
 - [ ] **2.3 Reduce label clutter** — Eliminate always-on labels that cause clipped cards and overlapping legends
 - [ ] **2.4 Reset actually fits** — “Reset view” (or equivalent) restores a content-fitted view
@@ -66,7 +66,7 @@ Addresses inconsistent inspection flows and desktop-only drawer.
 
 Addresses broken deep links and non-shareable viewpoints.
 
-- [ ] **4.1 Reliable hydration** — `?view=`, `?entity=`, `?layers=`, `?viewpoint=`, zoom, and filters restore exact state on load (no rewrite that loses the view)
+- [x] **4.1 Reliable hydration** — `?view=`, `?entity=`, `?layers=`, `?viewpoint=`, zoom, and filters restore exact state on load (no rewrite that loses the view)
 - [ ] **4.2 Shareable persona surfaces** — Viewpoints (CTO, SA, BA, etc.) act as proper landing pages with clean, copyable URLs
 - [ ] **4.3 Coverage prominence** — Coverage dashboard reachable and not visually alarming by default; health metrics easy to find
 - [ ] **4.4 State in URL only** — No server round-trip required for shared views
