@@ -414,7 +414,7 @@ const [ast, setAst] = useState<MetamodelAST | null>(null);
             ast={scopedAst}
             onSelectEntity={(id) => {
               setSelectedEntityId(id);
-              setActiveView('interactive');
+              // Phase 1 item 3.2: stay in current view; user can switch if desired
             }}
           />
         )}
@@ -424,7 +424,7 @@ const [ast, setAst] = useState<MetamodelAST | null>(null);
             ast={scopedAst}
             onSelectEntity={(id) => {
               setSelectedEntityId(id);
-              setActiveView('interactive');
+              // Phase 1 item 3.2: stay in current view
             }}
           />
         )}
@@ -434,7 +434,7 @@ const [ast, setAst] = useState<MetamodelAST | null>(null);
             graph={getEntityGraph()}
             onSelectEntity={(alias) => {
               setSelectedEntityId(alias);
-              setActiveView('canonical-svg');
+              // Phase 1 item 3.2: stay in catalogs; drawer still opens
             }}
           />
         )}
