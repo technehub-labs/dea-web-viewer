@@ -102,7 +102,12 @@ Aligns product with the token-driven system defined in the UX plan.
 
 ---
 
-## 7. Additional Opportunities (Beyond the UX Plan)
+## 7. Additional Opportunities
+
+> **Phase 4 note:** Foundation landed in #38 (`docs/FUTURE.md` + light theme tokens).  
+> Mini-map, full dark mode toggle, keyboard polish, and the remaining Phase 4 items are recorded in [docs/FUTURE.md](docs/FUTURE.md) for later.
+
+ (Beyond the UX Plan)
 
 - [ ] **7.1 Mini-map** — Optional minimap for large canvases to aid orientation
 - [ ] **7.2 Progressive disclosure / lazy details** — Load relationship or attribute detail on demand for performance with denser models
