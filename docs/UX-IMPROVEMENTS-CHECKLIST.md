@@ -37,7 +37,7 @@ Addresses unreachable views, header overlap, and total lack of responsive layout
 Addresses blank first screen, overcrowded always-on labels, and failure to show the whole model at a glance.
 
 - [x] **2.1 Fit-on-load** — Compute viewBox from content bounds on load and resize so the full model is visible without manual zoom/reset
-- [ ] **2.2 Semantic / progressive zoom** — Structure and layers visible at low zoom; labels and details appear on demand (zoom, hover, or selection)
+- [x] **2.2 Semantic / progressive zoom** (discrete levels landed in #32; density tying remains) — Structure and layers visible at low zoom; labels and details appear on demand (zoom, hover, or selection)
 - [ ] **2.3 Reduce label clutter** — Eliminate always-on labels that cause clipped cards and overlapping legends
 - [ ] **2.4 Reset actually fits** — “Reset view” (or equivalent) restores a content-fitted view
 - [ ] **2.5 Performance on first paint** — Whole model visible in <1 s on typical desktop
