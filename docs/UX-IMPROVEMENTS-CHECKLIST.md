@@ -19,14 +19,14 @@ Work through every item to completion and satisfaction. Check off as done; open 
 
 Addresses unreachable views, header overlap, and total lack of responsive layout.
 
-- [ ] **1.1 Responsive shell** — Replace single-row header with adaptive navigation:
+- [ ] **1.1 Responsive shell** (mobile foundation done in #31; full adaptive rail remains) — Replace single-row header with adaptive navigation:
   - Mobile (360–390 px): bottom tab bar (4 primary + More sheet)
   - Tablet (~834 px): icon rail
   - Desktop (1440+): labelled rail grouped Explore / Analyze / Apply
 - [x] **1.2 Eliminate header overlap** — Search combobox must never cover Coverage or Viewpoints tabs at any width (reproduced at 1440/1920/2560 px)
-- [ ] **1.3 Mobile header height** — Cap header at ~48 px on small screens; no truncated tabs or floating “Press Esc” on touch devices
+- [x] **1.3 Mobile header height** — Cap header at ~48 px on small screens; no truncated tabs or floating “Press Esc” on touch devices
 - [x] **1.4 All 7 views reachable** — Canonical SVG, Interactive, Matrix, Traceability, Catalogs, Coverage, Viewpoints clickable by mouse/touch at every tested width
-- [ ] **1.5 No horizontal scroll** — Mobile layouts must not induce page-level horizontal scroll
+- [x] **1.5 No horizontal scroll** — Mobile layouts must not induce page-level horizontal scroll
 
 **Acceptance:** Verified at 390, 768, 1180, 1440, 1920, 2560 px; zero unreachable views.
 
@@ -50,13 +50,13 @@ Addresses blank first screen, overcrowded always-on labels, and failure to show 
 
 Addresses inconsistent inspection flows and desktop-only drawer.
 
-- [ ] **3.1 Unified inspector** — Same inspection experience across all views:
+- [x] **3.1 Unified inspector** — Same inspection experience across all views:
   - Desktop: right drawer
   - Mobile/tablet: bottom sheet
   - Consistent tabs (Overview, Relationships, etc.) and actions
-- [ ] **3.2 Context-preserving navigation** — Selecting an entity from Matrix, Catalogs, or Traceability stays in the current view or offers a clear, reversible path (no surprise jumps)
-- [ ] **3.3 Touch-friendly targets** — All interactive elements ≥44 px on coarse pointers
-- [ ] **3.4 Hide desktop-only chrome** — Permanent “Press Esc” hint and similar keyboard tips hidden on touch devices
+- [x] **3.2 Context-preserving navigation** — Selecting an entity from Matrix, Catalogs, or Traceability stays in the current view or offers a clear, reversible path (no surprise jumps)
+- [x] **3.3 Touch-friendly targets** — All interactive elements ≥44 px on coarse pointers
+- [x] **3.4 Hide desktop-only chrome** — Permanent “Press Esc” hint and similar keyboard tips hidden on touch devices
 
 **Acceptance:** One inspection loop; works identically on mobile and desktop; no dead-end or confusing jumps.
 
