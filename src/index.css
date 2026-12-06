@@ -1,3 +1,5 @@
+@import "./tokens.css";
+
 /* Phase 0 override appended — original restored in next commit if needed */
 .nav-inner { min-height: 64px; height: auto; flex-wrap: wrap; gap: 16px; }
 .nav-tabs { flex: 1 1 480px; min-width: 0; }
