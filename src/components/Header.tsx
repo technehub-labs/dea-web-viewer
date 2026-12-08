@@ -1,6 +1,6 @@
 import React from 'react';
 import type { ViewMode } from '../types';
-import { RotateCcw, Layers, Download } from 'lucide-react';
+import { RotateCcw, Layers, Download, Sun, Moon } from 'lucide-react';
 import { buildJsonExport, buildPumlExport, slugify } from '../lib/export';
 import type { MetamodelAST } from '../types';
 
@@ -34,6 +34,23 @@ export const Header: React.FC<HeaderProps> = ({
   scopedAst,
   activeMembership,
 }) => {
+  const [theme, setTheme] = React.useState(() => {
+    return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+  });
+  const toggleTheme = () => {
+    const next = theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    setTheme(next);
+    localStorage.setItem('dea-theme', next);
+  };
+  React.useEffect(() => {
+    const saved = localStorage.getItem('dea-theme');
+    if (saved === 'light' || saved === 'dark') {
+      document.documentElement.setAttribute('data-theme', saved);
+      setTheme(saved);
+    }
+  }, []);
+
   const download = (content: string, filename: string, mime: string) => {
     const blob = new Blob([content], { type: mime });
     const url = URL.createObjectURL(blob);
@@ -109,6 +126,9 @@ export const Header: React.FC<HeaderProps> = ({
         <button className="btn btn-ghost" onClick={exportJson} title="Export current scope as JSON">
           <Download size={14} />
           <span>JSON</span>
+        </button>
+        <button className="btn btn-ghost" onClick={toggleTheme} title="Toggle theme" aria-label="Toggle theme">
+          {theme === 'dark' ? <Sun size={14} /> : <Moon size={14} />}
         </button>
         <button className="btn btn-ghost" onClick={onReset} title="Reset selection">
           <RotateCcw size={14} />
